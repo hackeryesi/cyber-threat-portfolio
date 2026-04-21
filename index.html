@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberThreat Labs</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: monospace;
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+/* NAV */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: #161b22;
+}
+
+header h1 {
+    color: #00ffcc;
+}
+
+nav a {
+    margin-left: 20px;
+    color: white;
+    text-decoration: none;
+}
+
+/* TERMINAL */
+.terminal {
+    background: black;
+    color: #00ff00;
+    padding: 20px;
+    height: 250px;
+}
+
+.terminal-header {
+    background: #111;
+    padding: 10px;
+}
+
+.green { color: #00ff00; }
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 40px;
+}
+
+/* GRID */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: #161b22;
+    margin: 10px;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 15px #00ffcc;
+}
+
+/* DASHBOARD */
+.dashboard {
+    padding: 40px;
+    text-align: center;
+}
+
+.red { color: red; }
+
+/* COMMAND */
+#command {
+    width: 80%;
+    padding: 10px;
+    background: black;
+    color: #00ff00;
+    border: none;
+}
+
+#output {
+    padding: 10px;
+}
+
+/* LAB */
+.lab {
+    padding: 40px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #161b22;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>CyberThreat Labs</h1>
+    <nav>
+        <a href="#labs">Labs</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- TERMINAL -->
+<section class="terminal">
+    <div class="terminal-header">SOC Terminal</div>
+    <p>> Initializing environment...</p>
+    <p id="typing"></p>
+    <p>> Status: <span class="green">ACTIVE</span></p>
+</section>
+
+<!-- HERO -->
+<section class="hero">
+    <h2>Cybersecurity Analyst | Threat Detection & Response</h2>
+    <p>Real-world investigations using Microsoft Defender for Endpoint, Nessus, Nmap, and Wireshark</p>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dashboard">
+    <h2>Live Threat Monitoring</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Active Alerts</h3>
+            <p>3 Suspicious Events</p>
+        </div>
+        <div class="card">
+            <h3>Endpoints</h3>
+            <p>5 Devices Monitored</p>
+        </div>
+        <div class="card">
+            <h3>Risk Level</h3>
+            <p class="red">Medium</p>
+        </div>
+    </div>
+</section>
+
+<!-- LABS -->
+<section id="labs" class="lab">
+    <h2>Investigations</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Tor Activity (MDE)</h3>
+            <p>Detected tor.exe connecting to port 9001</p>
+        </div>
+
+        <div class="card">
+            <h3>Nmap Scan</h3>
+            <p>Identified open ports and services</p>
+        </div>
+
+        <div class="card">
+            <h3>Nessus Scan</h3>
+            <p>Discovered critical vulnerabilities</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LAB DETAIL -->
+<section class="lab">
+    <h2>Incident Report: Tor Activity</h2>
+
+    <p><strong>Device:</strong> yesi-th-tor</p>
+    <p><strong>User:</strong> hackeryesi</p>
+    <p><strong>Process:</strong> tor.exe</p>
+    <p><strong>Port:</strong> 9001</p>
+
+    <p><strong>Analysis:</strong> Tor activity detected from user directory indicating possible anonymization.</p>
+    <p><strong>Conclusion:</strong> Suspicious — requires further investigation.</p>
+</section>
+
+<!-- TERMINAL COMMAND -->
+<section class="lab">
+    <h2>Command Interface</h2>
+    <input id="command" placeholder="Type 'show labs'" />
+    <div id="output"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="lab">
+    <h2>About</h2>
+    <p>I am a cybersecurity analyst focused on threat detection, vulnerability assessment, and incident response using real-world tools.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="lab">
+    <h2>Contact</h2>
+    <p>Email: your@email.com</p>
+</section>
+
+<footer>
+    <p>© 2026 CyberThreat Labs</p>
+</footer>
+
+<script>
+// typing effect
+const text = "Loading MDE | Nmap | Nessus | Wireshark modules...";
+let i = 0;
+function type() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 40);
+    }
+}
+type();
+
+// command system
+document.getElementById("command").addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        let cmd = this.value;
+
+        if(cmd === "show labs"){
+            document.getElementById("output").innerHTML = "Scroll up to view labs.";
+        } else {
+            document.getElementById("output").innerHTML = "Unknown command.";
+        }
+    }
+});
+</script>
+
+</body>
+</html>
